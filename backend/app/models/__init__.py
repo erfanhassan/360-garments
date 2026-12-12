@@ -1,0 +1,61 @@
+from app.models.platform import (
+    AIBriefing,
+    ColumnMapping,
+    DataConnection,
+    Factory,
+    FactorySettings,
+    IngestionLog,
+    User,
+)
+from app.models.modules import (
+    AfterShipmentReconciliation,
+    CommercialOrder,
+    CommercialShipment,
+    DailyAttendance,
+    DailyNPTLog,
+    DailyOvertime,
+    DailyProduction,
+    GatePass,
+    InventoryLedger,
+    MonthlyNPTSummary,
+    MonthlySummaryCache,
+    SampleTracker,
+)
+from app.core.constants import ModuleName
+
+MODULE_MODEL_MAP = {
+    ModuleName.DAILY_NPT.value: DailyNPTLog,
+    ModuleName.MONTHLY_NPT.value: MonthlyNPTSummary,
+    ModuleName.SAMPLE_TRACKER.value: SampleTracker,
+    ModuleName.DAILY_ATTENDANCE.value: DailyAttendance,
+    ModuleName.DAILY_PRODUCTION.value: DailyProduction,
+    ModuleName.COMMERCIAL_ORDERS.value: CommercialOrder,
+    ModuleName.COMMERCIAL_SHIPMENTS.value: CommercialShipment,
+    ModuleName.AFTER_SHIPMENT_RECON.value: AfterShipmentReconciliation,
+    ModuleName.INVENTORY_LEDGER.value: InventoryLedger,
+    ModuleName.GATE_PASSES.value: GatePass,
+    ModuleName.DAILY_OVERTIME.value: DailyOvertime,
+}
+
+__all__ = [
+    "Factory",
+    "User",
+    "FactorySettings",
+    "DataConnection",
+    "ColumnMapping",
+    "IngestionLog",
+    "AIBriefing",
+    "DailyNPTLog",
+    "MonthlyNPTSummary",
+    "SampleTracker",
+    "DailyAttendance",
+    "DailyProduction",
+    "MonthlySummaryCache",
+    "CommercialOrder",
+    "CommercialShipment",
+    "AfterShipmentReconciliation",
+    "InventoryLedger",
+    "GatePass",
+    "DailyOvertime",
+    "MODULE_MODEL_MAP",
+]
